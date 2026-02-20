@@ -394,6 +394,72 @@ h2 {
     line-height: 1.8;
 }
 
+/* 키워드 태그 스타일 */
+.keyword-container {
+    margin-top: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.keyword-tag {
+    background-color: #e8f5e9;
+    color: var(--primary-color);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: 1px solid rgba(46, 125, 50, 0.2);
+}
+
+/* 연예인 섹션 스타일 */
+.celeb-section {
+    margin-top: 40px;
+    padding: 30px;
+    background: #fff3e0;
+    border-radius: 20px;
+    text-align: left;
+    border: 1px solid #ffe0b2;
+}
+
+.celeb-section h4 {
+    color: var(--accent-color);
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+}
+
+.celeb-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.celeb-item {
+    font-size: 1.1rem;
+    color: var(--text-main);
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #ffd180;
+}
+
+.celeb-item:last-child {
+    border-bottom: none;
+}
+
+.celeb-item strong {
+    color: var(--accent-color);
+    margin-right: 10px;
+}
+
+.detail-footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    border-top: 1px solid #eee;
+    text-align: center;
+}
+
 footer {
     margin-top: 80px;
     padding: 40px 0;
