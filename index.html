@@ -1,14 +1,97 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <link href='/style.css' rel='stylesheet'>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DinoMatch - AI 공룡상 테스트</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
 </head>
 <body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
-  <script defer type="text/javascript" src="/main.js"></script>
+    <div class="container">
+        <!-- 메인 헤더 -->
+        <header>
+            <h1 class="logo">DinoMatch <span>🦖</span></h1>
+            <p class="subtitle">나의 얼굴과 가장 닮은 공룡은 무엇일까요?</p>
+        </header>
+
+        <!-- 메인 섹션: 테스트 시작 -->
+        <section id="start-section" class="card">
+            <div class="intro-img">🦕</div>
+            <h2>공룡상 테스트 시작하기</h2>
+            <p>AI가 당신의 이목구비와 분위기를 분석하여<br>가장 유사한 공룡상을 찾아줍니다.</p>
+            <button id="start-btn" class="btn-primary">테스트 시작하기</button>
+        </section>
+
+        <!-- 업로드 섹션 -->
+        <section id="upload-section" class="card hidden">
+            <h2>이미지 업로드</h2>
+            <div id="drop-zone" class="drop-zone">
+                <p>사진을 드래그하거나 클릭하여 업로드</p>
+                <input type="file" id="file-input" accept="image/*" hidden>
+            </div>
+            <div class="camera-actions">
+                <span>또는</span>
+                <button id="webcam-btn" class="btn-secondary">실시간 웹캠 촬영</button>
+            </div>
+            <div id="webcam-container" class="hidden">
+                <video id="webcam" autoplay playsinline width="100%"></video>
+                <button id="capture-btn" class="btn-primary" style="margin-top: 10px;">촬영하기</button>
+            </div>
+            <canvas id="canvas" style="display:none;"></canvas>
+        </section>
+
+        <!-- 로딩 섹션 -->
+        <section id="loading-section" class="card hidden">
+            <div class="loader-container">
+                <div class="loader"></div>
+            </div>
+            <p class="loading-text">공룡 화석 데이터를 분석 중입니다...</p>
+        </section>
+
+        <!-- 결과 섹션 -->
+        <section id="result-section" class="card hidden">
+            <h2 class="result-title">분석 결과</h2>
+            <div id="result-main">
+                <!-- 메인 결과가 여기에 렌더링됩니다 -->
+            </div>
+            <div id="result-others">
+                <h3>TOP 3 매칭 리포트</h3>
+                <div id="top-3-list"></div>
+            </div>
+            <div class="actions">
+                <button id="restart-btn" class="btn-secondary">다시 테스트하기</button>
+                <a id="more-info-btn" href="#blog-section" class="btn-info">공룡 정보 더보기</a>
+            </div>
+        </section>
+
+        <!-- 블로그 리스트 섹션 -->
+        <section id="blog-section" class="blog-section">
+            <h2 class="section-title">16종의 공룡 도감</h2>
+            <div id="dino-info-grid" class="dino-grid">
+                <!-- 공룡 카드들이 자바스크립트로 채워집니다 -->
+            </div>
+        </section>
+
+        <!-- 공룡 상세 페이지 섹션 (블로그 포스트 형태) -->
+        <section id="dino-detail-section" class="card hidden">
+            <div class="detail-nav">
+                <button id="back-to-list" class="btn-secondary">← 목록으로 돌아가기</button>
+                <button class="btn-primary go-to-test-btn">🦖 테스트 하러 가기</button>
+            </div>
+            <article id="dino-article" class="dino-article">
+                <!-- 상세 내용이 여기에 렌더링됩니다 -->
+            </article>
+        </section>
+
+        <footer>
+            <p>© 2026 DinoMatch AI. 사진은 어디에도 저장되지 않습니다.</p>
+        </footer>
+    </div>
+
+    <!-- TF 및 Teachable Machine 라이브러리 -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+    <script src="main.js"></script>
 </body>
 </html>
